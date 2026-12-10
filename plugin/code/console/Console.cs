@@ -39,10 +39,12 @@ public class Console : ILogListener
     private ConfigEntry<bool> enable;
     private ConfigEntry<KeyCode> consoleHotkey;
 
+    private Dictionary<string, ConsoleCommand> commands;
+
     public Console(ConfigFile config)
     {
         this.enable = config.Bind("Console", "Enable", false, "Opens the developer console");
-        //this.consoleHotkey = config.Bind("Console", "Hotkey", KeyCode.None, "The hotkey to open and close the console");
+        //this.consoleHotkey = config.Bind("Console", "Hotkey", KeyCode.None, "The hotkey to open the console");
 
         this.font = Font.CreateDynamicFontFromOSFont("Courier New", 15);
         this.scroll = default;
@@ -52,6 +54,10 @@ public class Console : ILogListener
         this.window = new Rect(20, 20, 1880, 1040);
         this.lastMessageLabelsHeight = 0;
         this.autoScroll = true;
+
+        ConsoleCommand closeCommand = new("close", () => this.Enable(false));
+        this.commands = new();
+        this.commands[closeCommand.name] = closeCommand;
 
         Logger.Listeners.Add(this);
     }
@@ -106,7 +112,14 @@ public class Console : ILogListener
         if (Event.current.type == EventType.Repaint) scrollPaneHeight = GUILayoutUtility.GetLastRect().height;
         else repaint = false;
 
-        this.command = GUILayout.TextArea(this.command);
+        string command = GUILayout.TextArea(this.command);
+        if (command.Contains("\n"))
+        {
+            this.ParseCommand(command);
+            this.command = "";
+        }
+        else this.command = command;
+
         GUILayout.EndVertical();
         GUI.DragWindow();
 
@@ -121,6 +134,23 @@ public class Console : ILogListener
             else this.autoScroll = false;
             this.lastMessageLabelsHeight = messageLabelsHeight;
         }
+    }
+
+    public List<string> ParseCommand(string command)
+    {
+        List<string> result = new();
+
+        bool backslash = false;
+        string quoteMode = null;
+        StringBuilder word = null;
+        
+
+        foreach (char c in command)
+        {
+
+        }
+
+        return result;
     }
 
     public void AddMessage(ConsoleMessage message)
