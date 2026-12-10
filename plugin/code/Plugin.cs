@@ -6,9 +6,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Linq;
-using Console = dev.gmeister.unsighted.modloader.code.console.Console;
+using Console = dev.gmeister.unsighted.modapi.code.console.Console;
 
-namespace dev.gmeister.unsighted.modloader.code;
+namespace dev.gmeister.unsighted.modapi.code;
 
 [BepInPlugin(GUID, NAME, VERSION)]
 public class Plugin : BaseUnityPlugin

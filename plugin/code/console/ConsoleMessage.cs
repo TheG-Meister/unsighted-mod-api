@@ -6,7 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using UnityEngine;
 
-namespace dev.gmeister.unsighted.modloader.code.console;
+namespace dev.gmeister.unsighted.modapi.code.console;
 
 public class ConsoleMessage
 {

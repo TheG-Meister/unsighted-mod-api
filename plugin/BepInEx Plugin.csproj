@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <TargetFramework>net48</TargetFramework>
-    <RootNamespace>dev.gmeister.unsighted.modloader</RootNamespace>
+    <RootNamespace>dev.gmeister.unsighted.modapi</RootNamespace>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>disable</Nullable>
     <AssemblyName>Unsighted Mod API</AssemblyName>

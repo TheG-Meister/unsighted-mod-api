@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 using UnityEngine;
 using Logger = BepInEx.Logging.Logger;
 
-namespace dev.gmeister.unsighted.modloader.code.console;
+namespace dev.gmeister.unsighted.modapi.code.console;
 
 public class Console : ILogListener
 {
