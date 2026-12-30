@@ -1,4 +1,6 @@
 ﻿using BepInEx;
+using BepInEx.Logging;
+using dev.gmeister.unsighted.modapi.code.objloading;
 using HarmonyLib;
 using System;
 using System.Collections.Generic;
@@ -21,20 +23,32 @@ public class Plugin : BaseUnityPlugin
     public static Plugin instance;
 
     public Console console;
+    public ObjectLoader objLoader;
 
     public Plugin()
     {
         if (Plugin.instance != null) throw new ApplicationException("Cannot create another instance of Plugin as one already exists");
+        Plugin.instance = this;
+
+        this.console = new(Config);
+        this.objLoader = new();
 
         new Harmony(GUID).PatchAll();
+    }
 
-        this.console = new Console(Config);
-        Plugin.instance = this;
+    public void Update()
+    {
+        this.objLoader.Update();
     }
 
     public void OnGUI()
     {
         this.console.OnGUI();
+    }
+
+    public ManualLogSource GetLogger()
+    {
+        return this.Logger;
     }
 
 }
