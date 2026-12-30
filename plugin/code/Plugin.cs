@@ -1,4 +1,5 @@
 ﻿using BepInEx;
+using BepInEx.Logging;
 using HarmonyLib;
 using System;
 using System.Collections.Generic;
@@ -8,7 +9,7 @@ using System.Threading.Tasks;
 using System.Xml.Linq;
 using Console = dev.gmeister.unsighted.modapi.code.console.Console;
 
-namespace dev.gmeister.unsighted.modapi.code;
+namespace dev.gmeister.unsighted.modloader.code;
 
 [BepInPlugin(GUID, NAME, VERSION)]
 public class Plugin : BaseUnityPlugin
@@ -25,16 +26,26 @@ public class Plugin : BaseUnityPlugin
     public Plugin()
     {
         if (Plugin.instance != null) throw new ApplicationException("Cannot create another instance of Plugin as one already exists");
+        Plugin.instance = this;
+
+        this.console = new(Config);
 
         new Harmony(GUID).PatchAll();
+    }
 
-        this.console = new Console(Config);
-        Plugin.instance = this;
+    public void Update()
+    {
+
     }
 
     public void OnGUI()
     {
         this.console.OnGUI();
+    }
+
+    public ManualLogSource GetLogger()
+    {
+        return this.Logger;
     }
 
 }
